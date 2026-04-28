@@ -674,6 +674,119 @@
     }
     footer a { color: #666; text-decoration: underline; }
 
+    /* ══════════════════════════════════
+       PRICING TIERS
+    ══════════════════════════════════ */
+    .pricing-intro-img {
+      max-width: 320px; margin: 0 auto 44px;
+    }
+    .pricing-intro-img img {
+      width: 100%; height: auto; border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.13);
+    }
+
+    .pricing-tiers {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .pricing-tiers { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .pricing-tiers { grid-template-columns: 1fr; } }
+
+    .tier-card {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 20px 24px;
+      position: relative;
+      display: flex; flex-direction: column;
+    }
+    .tier-card.featured {
+      border-color: var(--red);
+      border-width: 3px;
+      box-shadow: 0 8px 32px rgba(116,2,2,0.12);
+    }
+
+    .tier-badge {
+      position: absolute;
+      top: -14px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--red); color: white;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 4px 14px; border-radius: 20px;
+      white-space: nowrap;
+    }
+    .tier-badge.green { background: var(--green); }
+
+    .tier-name {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 15px; margin-bottom: 4px;
+    }
+    .tier-tagline { font-size: 12px; color: var(--gray); margin-bottom: 16px; line-height: 1.5; }
+
+    .tier-price {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 44px; line-height: 1;
+      color: var(--black); margin-bottom: 4px;
+    }
+    .tier-price sup { font-size: 22px; vertical-align: super; }
+    .tier-was { font-size: 13px; color: #aaa; text-decoration: line-through; margin-bottom: 18px; }
+
+    .tier-includes {
+      list-style: none;
+      margin: 0 0 22px;
+      flex: 1;
+    }
+    .tier-includes li {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: 13px; color: var(--gray);
+      padding: 7px 0; border-bottom: 1px solid var(--border);
+      line-height: 1.45;
+    }
+    .tier-includes li:last-child { border-bottom: none; }
+    .ti-yes { color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .ti-no  { color: #ccc; flex-shrink: 0; margin-top: 1px; }
+
+    .tier-cta {
+      display: block; text-align: center;
+      font-family: 'Roboto', sans-serif; font-weight: 700;
+      font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 14px 16px; border-radius: 8px;
+      text-decoration: none; width: 100%;
+      transition: opacity 0.15s;
+    }
+    .tier-cta:hover { opacity: 0.84; }
+    .tier-cta.red   { background: var(--red);   color: white; }
+    .tier-cta.green { background: var(--green); color: white; }
+    .tier-cta.navy  { background: var(--navy);  color: white; }
+    .tier-cta.plum  { background: var(--plum);  color: white; }
+
+    .tier-note {
+      font-size: 11px; color: #aaa;
+      text-align: center; margin-top: 10px; line-height: 1.5;
+    }
+
+    .payment-logos {
+      display: flex; justify-content: center;
+      gap: 8px; margin-top: 36px; flex-wrap: wrap;
+    }
+    .payment-logos span {
+      background: var(--offwhite); padding: 5px 12px;
+      border-radius: 4px; font-size: 11px;
+      font-weight: 700; letter-spacing: 0.05em; color: var(--gray);
+    }
+
+    .upsell-note {
+      max-width: 640px; margin: 36px auto 0;
+      background: #fff8f0; border: 1px solid #e8c080;
+      border-radius: 10px; padding: 18px 20px;
+      font-size: 14px; color: var(--gray); line-height: 1.6;
+      text-align: center;
+    }
+    .upsell-note strong { color: var(--black); }
+
     /* MOBILE GLOBAL */
     @media (max-width: 640px) {
       section { padding: 52px 0; }
@@ -694,7 +807,7 @@
   <a href="#" class="nav-logo">
     <img src="images/logo-horizontal.png" alt="OSAZ" />
   </a>
-  <a href="https://payhip.com/b/YOURPRODUCTID" class="btn-nav">Get the guide — $37 →</a>
+  <a href="#buy" class="btn-nav">Get the guide →</a>
 </nav>
 
 
@@ -730,7 +843,7 @@
     <div class="hero-cta">
       <p class="price-line"><del>$97 value</del> &nbsp;→&nbsp; <strong>Just $37 today</strong></p>
       <div class="btn-wrap" style="text-align:left;margin-top:16px;">
-        <a href="https://payhip.com/b/YOURPRODUCTID" class="btn-main">Get the Founder Blueprint →</a>
+        <a href="#buy" class="btn-main">Get the Founder Blueprint →</a>
         <p class="btn-sub" style="text-align:left;">Instant download via Payhip · Works on any device</p>
       </div>
     </div>
@@ -784,7 +897,7 @@
     </div>
 
     <div class="btn-wrap" style="margin-top:36px;">
-      <a href="https://payhip.com/b/YOURPRODUCTID" class="btn-navy">YES! I want this — get instant access →</a>
+      <a href="#buy" class="btn-navy">YES! I want this — get instant access →</a>
       <p class="btn-sub">Just $37 · Instant download via Payhip</p>
     </div>
   </div>
@@ -819,7 +932,7 @@
         <p>
           Every chapter is something I had to figure out myself — so you don't have to.
         </p>
-        <a href="https://payhip.com/b/YOURPRODUCTID" class="btn-main" style="max-width:340px;font-size:15px;padding:15px 24px;">
+        <a href="#buy" class="btn-main" style="max-width:340px;font-size:15px;padding:15px 24px;">
           Get the blueprint — $37 →
         </a>
       </div>
@@ -895,7 +1008,7 @@
     </div>
 
     <div class="btn-wrap" style="margin-top:44px;">
-      <a href="https://payhip.com/b/YOURPRODUCTID" class="btn-green">YES! This is what I need →</a>
+      <a href="#buy" class="btn-green">YES! This is what I need →</a>
       <p class="btn-sub">Just $37 · Instant download via Payhip</p>
     </div>
   </div>
@@ -935,7 +1048,7 @@
     </div>
 
     <div class="btn-wrap" style="margin-top:40px;">
-      <a href="https://payhip.com/b/YOURPRODUCTID" class="btn-orange">YES! This is me — I want this guide →</a>
+      <a href="#buy" class="btn-orange">YES! This is me — I want this guide →</a>
       <p class="btn-sub">Just $37 · Instant download · Works on any device</p>
     </div>
   </div>
@@ -1038,7 +1151,7 @@
     </div>
 
     <div class="btn-wrap" style="margin-top:36px;">
-      <a href="https://payhip.com/b/YOURPRODUCTID" class="btn-plum">YES! I want this — get instant access →</a>
+      <a href="#buy" class="btn-plum">YES! I want this — get instant access →</a>
       <p class="btn-sub">Instant download · Secure checkout via Payhip</p>
     </div>
   </div>
@@ -1133,7 +1246,7 @@
     </div>
 
     <div class="btn-wrap" style="margin-top:44px;">
-      <a href="https://payhip.com/b/YOURPRODUCTID" class="btn-main">YES! I want this — get the guide for $37 →</a>
+      <a href="#buy" class="btn-main">YES! I want this — get the guide for $37 →</a>
       <p class="btn-sub">Join the founders who already grabbed this</p>
     </div>
   </div>
@@ -1141,14 +1254,27 @@
 
 
 <!-- ══════════════════════════════════════════
-     13. PRICING / CHECKOUT
+     13. PRICING / CHECKOUT — 4 tiers
+     SETUP INSTRUCTIONS:
+     - Replace each href="https://payhip.com/b/TIER1ID" etc. with your real Payhip product IDs
+     - Set up upsells in Payhip: Products → Edit → Upsells tab
+       Tier 1 buyer → offered Tier 2 (worksheets)
+       Tier 2 buyer → offered Tier 3 (30-min session)
+       Tier 3 buyer → offered Tier 4 (upgrade to 60-min)
+     - For consultation tiers: link to your Calendly booking page after purchase
+       (Payhip: Products → Edit → Thank You Page → add Calendly URL)
 ══════════════════════════════════════════ -->
 <section class="alt" id="buy">
   <div class="container">
-    <h2 class="section-title" style="margin-bottom:36px;">Get instant access today.</h2>
+    <span class="eyebrow" style="text-align:center;">Choose Your Level</span>
+    <h2 class="section-title">Get instant access today.</h2>
+    <p class="section-sub" style="margin-bottom:36px;">
+      Start with the blueprint. Add worksheets. Book a session. Every tier builds on the last —
+      and Payhip will offer you the next level right after checkout.
+    </p>
 
-    <!-- IMAGE INSERTED: ebook-cover-mockup.png above pricing box -->
-    <div class="pricing-hero-img">
+    <!-- IMAGE: ebook cover above the tier cards -->
+    <div class="pricing-intro-img">
       <img
         src="images/ebook-cover-mockup.png"
         alt="Nobody Told Me — The Founder's Blueprint"
@@ -1156,45 +1282,98 @@
       />
     </div>
 
-    <div class="pricing-box">
-      <h2>Nobody Told Me</h2>
-      <p class="tagline">The Founder's Blueprint to Moving, Building &amp; Raising Money in the US &amp; Nigeria</p>
+    <div class="pricing-tiers">
 
-      <div class="price-display">
-        <p class="price-was">Normally $97</p>
-        <p class="price-now">$37</p>
-        <p class="price-note">One-time payment · Instant PDF download via Payhip</p>
+      <!-- ── TIER 1: Ebook only ── -->
+      <div class="tier-card">
+        <div class="tier-name">The Blueprint</div>
+        <div class="tier-tagline">The full 70-page guide, start to finish</div>
+        <div class="tier-price"><sup>$</sup>37</div>
+        <div class="tier-was">One-time · PDF download</div>
+        <ul class="tier-includes">
+          <li><span class="ti-yes">✓</span> 70-page founder playbook</li>
+          <li><span class="ti-yes">✓</span> 3 pillars: Move, Structure, Raise</li>
+          <li><span class="ti-yes">✓</span> Founder toolkit resource list</li>
+          <li><span class="ti-no">—</span> <span style="opacity:0.45;">Fillable worksheets</span></li>
+          <li><span class="ti-no">—</span> <span style="opacity:0.45;">1:1 session with Osaz</span></li>
+        </ul>
+        <!-- REPLACE TIER1ID with your Payhip product ID -->
+        <a href="https://payhip.com/b/TIER1ID" class="tier-cta red">Get the Blueprint →</a>
+        <p class="tier-note">Instant download via Payhip</p>
       </div>
 
-      <!-- ORDER BUMP — pre-checked by default -->
-      <div class="order-bump">
-        <input type="checkbox" id="bump" onchange="updateTotal()" checked />
-        <div class="order-bump-text">
-          <strong>✅ YES — Add the Fillable Worksheet Bundle for $17</strong>
-          <span>All 3 founder worksheets as interactive fillable PDFs: Is Nigeria Right for Your Business? · Business Structure Decision Tree · Is Your Company Ready to Raise?</span>
-          <a href="https://payhip.com/b/WORKSHEETPRODUCTID" class="order-bump-link">Add to order — $17 (normally $47) →</a>
-        </div>
+      <!-- ── TIER 2: Ebook + Worksheets ── -->
+      <div class="tier-card">
+        <div class="tier-badge green">Best Value</div>
+        <div class="tier-name">Blueprint + Worksheets</div>
+        <div class="tier-tagline">The guide + 3 fillable founder worksheets</div>
+        <div class="tier-price"><sup>$</sup>54</div>
+        <div class="tier-was">Normally $84 · Save $30</div>
+        <ul class="tier-includes">
+          <li><span class="ti-yes">✓</span> 70-page founder playbook</li>
+          <li><span class="ti-yes">✓</span> 3 pillars: Move, Structure, Raise</li>
+          <li><span class="ti-yes">✓</span> Founder toolkit resource list</li>
+          <li><span class="ti-yes">✓</span> 3 fillable PDF worksheets ($47 value)</li>
+          <li><span class="ti-no">—</span> <span style="opacity:0.45;">1:1 session with Osaz</span></li>
+        </ul>
+        <!-- REPLACE TIER2ID with your Payhip product ID -->
+        <a href="https://payhip.com/b/TIER2ID" class="tier-cta green">Get Blueprint + Worksheets →</a>
+        <p class="tier-note">Instant download · Both products via Payhip</p>
       </div>
 
-      <div class="btn-wrap" style="margin-top:12px;">
-        <a href="https://payhip.com/b/YOURPRODUCTID" class="btn-main">YES! I want this! →</a>
-        <p class="total-display" id="total-display">Today's total: <strong>$54</strong> (ebook $37 + worksheets $17)</p>
+      <!-- ── TIER 3: Ebook + Worksheets + 30-min session ── -->
+      <div class="tier-card featured">
+        <div class="tier-badge">Most Popular</div>
+        <div class="tier-name">Blueprint + Strategy Session</div>
+        <div class="tier-tagline">Everything above + a 30-min 1:1 session with Osaz</div>
+        <!-- REPLACE with your actual bundled price -->
+        <div class="tier-price"><sup>$</sup>127</div>
+        <div class="tier-was">Normally $181 · Save $54</div>
+        <ul class="tier-includes">
+          <li><span class="ti-yes">✓</span> 70-page founder playbook</li>
+          <li><span class="ti-yes">✓</span> 3 pillars: Move, Structure, Raise</li>
+          <li><span class="ti-yes">✓</span> Founder toolkit resource list</li>
+          <li><span class="ti-yes">✓</span> 3 fillable PDF worksheets</li>
+          <li><span class="ti-yes">✓</span> 30-min 1:1 founder session with Osaz</li>
+        </ul>
+        <!-- REPLACE TIER3ID with your Payhip product ID -->
+        <a href="https://payhip.com/b/TIER3ID" class="tier-cta red">Get Blueprint + 30-Min Session →</a>
+        <p class="tier-note">Calendly link sent after purchase</p>
       </div>
 
-      <div class="payment-logos">
-        <span>VISA</span>
-        <span>MASTERCARD</span>
-        <span>VERVE</span>
-        <span>PAYHIP</span>
-        <span>🔒 SECURE</span>
+      <!-- ── TIER 4: Ebook + Worksheets + 60-min session ── -->
+      <div class="tier-card">
+        <div class="tier-name">Blueprint + Full Strategy Call</div>
+        <div class="tier-tagline">Everything above + a 60-min deep-dive with Osaz</div>
+        <!-- REPLACE with your actual bundled price -->
+        <div class="tier-price"><sup>$</sup>197</div>
+        <div class="tier-was">Normally $251 · Save $54</div>
+        <ul class="tier-includes">
+          <li><span class="ti-yes">✓</span> 70-page founder playbook</li>
+          <li><span class="ti-yes">✓</span> 3 pillars: Move, Structure, Raise</li>
+          <li><span class="ti-yes">✓</span> Founder toolkit resource list</li>
+          <li><span class="ti-yes">✓</span> 3 fillable PDF worksheets</li>
+          <li><span class="ti-yes">✓</span> 60-min 1:1 strategy call with Osaz</li>
+        </ul>
+        <!-- REPLACE TIER4ID with your Payhip product ID -->
+        <a href="https://payhip.com/b/TIER4ID" class="tier-cta navy">Get Blueprint + 60-Min Call →</a>
+        <p class="tier-note">Calendly link sent after purchase</p>
       </div>
 
-      <p style="font-size:12px;color:#aaa;margin-top:18px;">
-        By clicking above, you agree to receive your download link via email.
-        The ebook and worksheet bundle are separate Payhip products.
-        All sales are final.
-      </p>
+    </div><!-- end .pricing-tiers -->
+
+    <div class="payment-logos">
+      <span>VISA</span>
+      <span>MASTERCARD</span>
+      <span>VERVE</span>
+      <span>PAYHIP</span>
+      <span>🔒 SECURE</span>
     </div>
+
+    <div class="upsell-note">
+      <strong>💡 How the upsell works:</strong> Start at any tier. After checkout, Payhip will offer you the next level at a discounted add-on price — so you never have to pay full price for an upgrade. Each tier is a separate Payhip product. All sales are final.
+    </div>
+
   </div>
 </section>
 
@@ -1218,7 +1397,7 @@
     </div>
 
     <div class="btn-wrap" style="margin-top:36px;">
-      <a href="https://payhip.com/b/YOURPRODUCTID" class="btn-green">YES! I want this — get the guide for $37 →</a>
+      <a href="#buy" class="btn-green">YES! I want this — get the guide for $37 →</a>
       <p class="btn-sub">Join the founders who already grabbed this</p>
     </div>
   </div>
@@ -1271,7 +1450,7 @@
           <li><span class="cred-dot"></span> Raised capital while operating in Nigeria</li>
           <li><span class="cred-dot"></span> Built with real numbers, real systems, real receipts</li>
         </ul>
-        <a href="https://payhip.com/b/YOURPRODUCTID" class="btn-navy" style="max-width:360px;font-size:15px;padding:16px 24px;">
+        <a href="#buy" class="btn-navy" style="max-width:360px;font-size:15px;padding:16px 24px;">
           YES! Get the guide for just $37 →
         </a>
       </div>
@@ -1300,7 +1479,7 @@
       <li><div class="rcheck">✓</div> Walk away with your next 3 action steps mapped out</li>
     </ul>
 
-    <a href="https://payhip.com/b/YOURPRODUCTID" class="btn-main">Get the Founder Blueprint — $37 →</a>
+    <a href="#buy" class="btn-main">Get the Founder Blueprint — $37 →</a>
     <p class="btn-sub">Instant download · Secure checkout via Payhip · Works on any device</p>
   </div>
 </div>
@@ -1347,7 +1526,7 @@
     </div>
 
     <div class="btn-wrap" style="margin-top:52px;">
-      <a href="https://payhip.com/b/YOURPRODUCTID" class="btn-black">YES! Get the guide for $37 →</a>
+      <a href="#buy" class="btn-black">YES! Get the guide for $37 →</a>
       <p class="btn-sub">Instant access · Secure download via Payhip · Delivered in 60 seconds</p>
     </div>
   </div>
