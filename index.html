@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script type="text/javascript" src="https://payhip.com/payhip.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nobody Told Me — The Founder's Blueprint | Osaz</title>
-  <meta name="description" content="Build a fundable business across the US, Nigeria, and Africa. The 3-pillar playbook for Nigerian and diaspora founders — real numbers, real receipts." />
+  <meta name="description" content="Build a fundable business from U.S. startup ecosystems into Nigerian and African markets. The 3-pillar playbook for Nigerian and diaspora founders — real numbers, real receipts." />
   <meta property="og:title" content="Nobody Told Me — The Founder's Blueprint" />
   <meta property="og:description" content="Real numbers, real structures, real receipts. The playbook nobody handed you." />
   <meta property="og:image" content="images/ebook-cover-mockup.png" />
@@ -687,12 +688,14 @@
 
     .pricing-tiers {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
       align-items: start;
+      max-width: 1160px;
+      margin: 0 auto;
     }
-    @media (max-width: 960px) { .pricing-tiers { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 560px) { .pricing-tiers { grid-template-columns: 1fr; } }
+    @media (max-width: 1100px) { .pricing-tiers { grid-template-columns: repeat(2, 1fr); max-width: 720px; } }
+    @media (max-width: 560px)  { .pricing-tiers { grid-template-columns: 1fr; max-width: 400px; } }
 
     .tier-card {
       background: var(--white);
@@ -719,6 +722,16 @@
       white-space: nowrap;
     }
     .tier-badge.green { background: var(--green); }
+    .tier-badge.plum  { background: var(--plum); }
+
+    /* VIP tier (Tier 4) special treatment */
+    .tier-card.vip {
+      border-color: var(--plum);
+      border-width: 3px;
+      background: linear-gradient(160deg, #fdfaff 0%, #ffffff 60%);
+      box-shadow: 0 8px 32px rgba(74,16,96,0.10);
+    }
+    .tier-card.vip .tier-price { color: var(--plum); }
 
     .tier-name {
       font-family: 'Archivo Black', sans-serif;
@@ -787,6 +800,181 @@
     }
     .upsell-note strong { color: var(--black); }
 
+    /* ══════════════════════════════════
+       CHECKOUT DELIVERY SECTION
+    ══════════════════════════════════ */
+    .checkout-delivery {
+      max-width: 1180px;
+      margin: 80px auto;
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .checkout-delivery .section-eyebrow {
+      color: #7b0000;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .checkout-delivery h2 {
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      line-height: 0.95;
+      margin: 0 auto 20px;
+      max-width: 900px;
+    }
+
+    .checkout-delivery > p {
+      max-width: 760px;
+      margin: 0 auto 36px;
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      line-height: 1.6;
+      color: #555;
+    }
+
+    .delivery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .delivery-card {
+      background: #fff;
+      border: 1px solid #e6dfd8;
+      border-left: 5px solid #8b0000;
+      border-radius: 18px;
+      padding: 24px;
+      text-align: left;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.05);
+    }
+
+    .delivery-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+    }
+
+    .delivery-card p {
+      margin: 0;
+      color: #555;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 900px) {
+      .delivery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .checkout-delivery {
+        margin: 48px auto;
+        padding: 36px 18px;
+      }
+
+      .delivery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ══════════════════════════════════
+       AUTHOR SECTION
+    ══════════════════════════════════ */
+    .author-section {
+      max-width: 1180px;
+      margin: 90px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .author-copy {
+      max-width: 640px;
+    }
+
+    .author-copy .section-eyebrow {
+      color: #7b0000;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .author-copy h2 {
+      font-size: clamp(2.4rem, 5vw, 4.6rem);
+      line-height: 0.95;
+      margin: 0 0 24px;
+    }
+
+    .author-copy p {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: #333;
+      margin-bottom: 18px;
+    }
+
+    .author-copy ul {
+      list-style: none;
+      padding: 0;
+      margin: 28px 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .author-copy li {
+      border-bottom: 1px solid #eadfda;
+      padding-bottom: 12px;
+      color: #222;
+    }
+
+    .author-copy li::before {
+      content: "✓";
+      color: #7b0000;
+      font-weight: 900;
+      margin-right: 10px;
+    }
+
+    .author-visual img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 24px;
+      object-fit: contain;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+    }
+
+    .primary-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #7b0000;
+      color: #fff;
+      padding: 16px 28px;
+      border-radius: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+      .author-section {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        margin: 60px auto;
+      }
+
+      .author-visual {
+        order: -1;
+      }
+
+      .author-copy {
+        max-width: 100%;
+      }
+    }
+
     /* MOBILE GLOBAL */
     @media (max-width: 640px) {
       section { padding: 52px 0; }
@@ -823,9 +1011,9 @@
     <!-- Left col: copy -->
     <div class="hero-left">
       <span class="eyebrow">The Founder's Blueprint — For Nigerian &amp; Diaspora Founders</span>
-      <h1>The "Nobody Told Me" Blueprint to Build a Fundable Business Across the US, Nigeria, and Africa — without emptying your savings, local confusion, or waiting years for someone to give you access.</h1>
+      <h1>The "Nobody Told Me" Blueprint to Build a Fundable Business from U.S. Startup Ecosystems into Nigerian and African Markets — without emptying your savings, local confusion, or waiting years for someone to give you access.</h1>
       <p class="hero-sub">
-        70 pages of lived founder experience — real numbers, real structures, real receipts — written by someone who actually built two funded companies from Lagos.
+        80 pages of lived founder experience — real numbers, real structures, real receipts — written by someone who actually built two funded companies from Lagos.
       </p>
       <p class="hero-italic">Build in Africa without being physically trapped by the chaos.</p>
     </div>
@@ -926,7 +1114,7 @@
         <h2>This isn't borrowed knowledge. It's the playbook from the inside.</h2>
         <p>
           Backed by <strong>Prosper Bham Health Tech Accelerator</strong> and <strong>Techstars</strong>.
-          Built two funded companies while operating between Chicago and Lagos.
+          Built two funded companies while operating from U.S. cities like Chicago into Lagos.
           Raised capital while navigating the exact challenges this guide covers.
         </p>
         <p>
@@ -954,7 +1142,7 @@
         <h2>I moved to Nigeria with one suitcase of clothes and one suitcase of product and made it work.</h2>
         <p>
           No perfect setup. No unlimited runway. No rich auntie wiring me a soft landing.
-          I had to figure out <strong>power, banking, team, inventory, fundraising, legal structure,</strong> and how to be taken seriously across two continents — while building in real time.
+          I had to figure out <strong>power, banking, team, inventory, fundraising, legal structure,</strong> and how to be taken seriously while moving strategy, capital, and execution from U.S. startup ecosystems into Nigerian operating reality — all in real time.
         </p>
         <blockquote>
           "Two years later, we own companies valued at over $3M combined, backed by Techstars and Gener8tor, and we're just getting started."
@@ -1064,7 +1252,7 @@
 
       <div class="problem-text">
         <span class="eyebrow">The Hard Truth</span>
-        <h2>The Slowest Way to Build Across the US, Nigeria, and Africa</h2>
+        <h2>The Slowest Way to Build from the U.S. into Nigeria and Africa</h2>
         <p style="font-size:16px;color:var(--gray);margin:14px 0 0;line-height:1.7;">
           Most founders learn this the expensive way. You don't have to.
         </p>
@@ -1164,7 +1352,7 @@
 <section class="alt">
   <div class="container">
     <span class="eyebrow" style="text-align:center;">The Blueprint Includes</span>
-    <h2 class="section-title">70 pages. Real numbers. Real frameworks. Real receipts.</h2>
+    <h2 class="section-title">80 pages. Real numbers. Real frameworks. Real receipts.</h2>
 
     <div class="offer-split">
 
@@ -1195,8 +1383,8 @@
         </div>
         <div class="module-card">
           <div class="module-num">Bonus</div>
-          <h4>3 Founder Worksheets</h4>
-          <p>Is Nigeria right for your business? Business structure decision tree. Is your company ready to raise? Leave knowing your next 3 action steps.</p>
+          <h4>Founder Operating Sheets</h4>
+          <p>Move Readiness Pack. Structure & Compliance Pack. Fundable Business Pack. Leave knowing your next 3 action steps.</p>
         </div>
         <div class="module-card">
           <div class="module-num">Bonus</div>
@@ -1287,77 +1475,76 @@
       <!-- ── TIER 1: Ebook only ── -->
       <div class="tier-card">
         <div class="tier-name">The Blueprint</div>
-        <div class="tier-tagline">The full 70-page guide, start to finish</div>
+        <div class="tier-tagline">Get the full Nobody Told Me Founder's Blueprint before the price increases after launch week.</div>
         <div class="tier-price"><sup>$</sup>37</div>
-        <div class="tier-was">One-time · PDF download</div>
+        <div class="tier-was">Launch Week Price</div>
         <ul class="tier-includes">
-          <li><span class="ti-yes">✓</span> 70-page founder playbook</li>
+          <li><span class="ti-yes">✓</span> 80-page founder playbook</li>
           <li><span class="ti-yes">✓</span> 3 pillars: Move, Structure, Raise</li>
           <li><span class="ti-yes">✓</span> Founder toolkit resource list</li>
-          <li><span class="ti-no">—</span> <span style="opacity:0.45;">Fillable worksheets</span></li>
+          <li><span class="ti-no">—</span> <span style="opacity:0.45;">Founder Operating Sheets</span></li>
           <li><span class="ti-no">—</span> <span style="opacity:0.45;">1:1 session with Osaz</span></li>
         </ul>
-        <!-- REPLACE TIER1ID with your Payhip product ID -->
-        <a href="https://payhip.com/b/TIER1ID" class="tier-cta red">Get the Blueprint →</a>
-        <p class="tier-note">Instant download via Payhip</p>
+        <a href="https://payhip.com/b/ZpdS4" class="payhip-buy-button tier-cta red" data-theme="none" data-product="ZpdS4">Get the Blueprint →</a>
+        <p class="tier-note">Instant PDF download · Updated for 2026 · Price increases after launch week</p>
       </div>
 
-      <!-- ── TIER 2: Ebook + Worksheets ── -->
+      <!-- ── TIER 2: Ebook + Founder Operating Sheets ── -->
       <div class="tier-card">
         <div class="tier-badge green">Best Value</div>
-        <div class="tier-name">Blueprint + Worksheets</div>
-        <div class="tier-tagline">The guide + 3 fillable founder worksheets</div>
+        <div class="tier-name">Blueprint + Founder Operating Sheets</div>
+        <div class="tier-tagline">The Blueprint gives you the strategy. The Founder Operating Sheets help you apply it to your own move, structure, and raise.</div>
         <div class="tier-price"><sup>$</sup>54</div>
-        <div class="tier-was">Normally $84 · Save $30</div>
+        <div class="tier-was">Launch Week Price</div>
         <ul class="tier-includes">
-          <li><span class="ti-yes">✓</span> 70-page founder playbook</li>
-          <li><span class="ti-yes">✓</span> 3 pillars: Move, Structure, Raise</li>
-          <li><span class="ti-yes">✓</span> Founder toolkit resource list</li>
-          <li><span class="ti-yes">✓</span> 3 fillable PDF worksheets ($47 value)</li>
+          <li><span class="ti-yes">✓</span> Full Founder's Blueprint</li>
+          <li><span class="ti-yes">✓</span> Move Readiness Pack</li>
+          <li><span class="ti-yes">✓</span> Structure & Compliance Pack</li>
+          <li><span class="ti-yes">✓</span> Fundable Business Pack</li>
           <li><span class="ti-no">—</span> <span style="opacity:0.45;">1:1 session with Osaz</span></li>
         </ul>
-        <!-- REPLACE TIER2ID with your Payhip product ID -->
-        <a href="https://payhip.com/b/TIER2ID" class="tier-cta green">Get Blueprint + Worksheets →</a>
-        <p class="tier-note">Instant download · Both products via Payhip</p>
+        <a href="https://payhip.com/b/NRZv0" class="payhip-buy-button tier-cta green" data-theme="none" data-product="NRZv0">Get Blueprint + Operating Sheets →</a>
+        <p class="tier-note">Best if you want to fill in the numbers, decisions, and next steps as you read.</p>
       </div>
 
-      <!-- ── TIER 3: Ebook + Worksheets + 30-min session ── -->
+      <!-- ── TIER 3: Ebook + Founder Operating Sheets + 30-min session ── -->
       <div class="tier-card featured">
         <div class="tier-badge">Most Popular</div>
         <div class="tier-name">Blueprint + Strategy Session</div>
-        <div class="tier-tagline">Everything above + a 30-min 1:1 session with Osaz</div>
+        <div class="tier-tagline">Everything above + a 30-minute founder strategy session with Osaz.</div>
         <!-- REPLACE with your actual bundled price -->
         <div class="tier-price"><sup>$</sup>127</div>
-        <div class="tier-was">Normally $181 · Save $54</div>
+        <div class="tier-was">Launch Week Price</div>
         <ul class="tier-includes">
-          <li><span class="ti-yes">✓</span> 70-page founder playbook</li>
-          <li><span class="ti-yes">✓</span> 3 pillars: Move, Structure, Raise</li>
-          <li><span class="ti-yes">✓</span> Founder toolkit resource list</li>
-          <li><span class="ti-yes">✓</span> 3 fillable PDF worksheets</li>
-          <li><span class="ti-yes">✓</span> 30-min 1:1 founder session with Osaz</li>
+          <li><span class="ti-yes">✓</span> Full Founder's Blueprint</li>
+          <li><span class="ti-yes">✓</span> Move Readiness Pack</li>
+          <li><span class="ti-yes">✓</span> Structure & Compliance Pack</li>
+          <li><span class="ti-yes">✓</span> Fundable Business Pack</li>
+          <li><span class="ti-yes">✓</span> 30-min 1:1 founder strategy session with Osaz</li>
         </ul>
-        <!-- REPLACE TIER3ID with your Payhip product ID -->
-        <a href="https://payhip.com/b/TIER3ID" class="tier-cta red">Get Blueprint + 30-Min Session →</a>
-        <p class="tier-note">Calendly link sent after purchase</p>
+        <a href="https://payhip.com/b/OTCGc" class="payhip-buy-button tier-cta red" data-theme="none" data-product="OTCGc">Get Blueprint + 30-Min Session →</a>
+        <p class="tier-note">Calendly link sent after purchase.</p>
       </div>
 
-      <!-- ── TIER 4: Ebook + Worksheets + 60-min session ── -->
-      <div class="tier-card">
+      <!-- ── TIER 4: Ebook + Founder Operating Sheets + 60-min session ── -->
+      <div class="tier-card vip">
+        <div class="tier-badge plum">✦ VIP Access</div>
         <div class="tier-name">Blueprint + Full Strategy Call</div>
-        <div class="tier-tagline">Everything above + a 60-min deep-dive with Osaz</div>
+        <div class="tier-tagline">Everything above + a 60-minute deep-dive strategy session with Osaz.</div>
         <!-- REPLACE with your actual bundled price -->
         <div class="tier-price"><sup>$</sup>197</div>
-        <div class="tier-was">Normally $251 · Save $54</div>
+        <div class="tier-was">Launch Week Price</div>
         <ul class="tier-includes">
-          <li><span class="ti-yes">✓</span> 70-page founder playbook</li>
-          <li><span class="ti-yes">✓</span> 3 pillars: Move, Structure, Raise</li>
-          <li><span class="ti-yes">✓</span> Founder toolkit resource list</li>
-          <li><span class="ti-yes">✓</span> 3 fillable PDF worksheets</li>
-          <li><span class="ti-yes">✓</span> 60-min 1:1 strategy call with Osaz</li>
+          <li><span class="ti-yes">✓</span> Full Founder's Blueprint</li>
+          <li><span class="ti-yes">✓</span> Move Readiness Pack</li>
+          <li><span class="ti-yes">✓</span> Structure & Compliance Pack</li>
+          <li><span class="ti-yes">✓</span> Fundable Business Pack</li>
+          <li><span class="ti-yes">✓</span> 60-min deep-dive strategy session with Osaz</li>
+          <li><span class="ti-yes">✓</span> Priority scheduling (within 7 days)</li>
+          <li><span class="ti-yes">✓</span> Post-call action plan via email</li>
         </ul>
-        <!-- REPLACE TIER4ID with your Payhip product ID -->
-        <a href="https://payhip.com/b/TIER4ID" class="tier-cta navy">Get Blueprint + 60-Min Call →</a>
-        <p class="tier-note">Calendly link sent after purchase</p>
+        <a href="https://payhip.com/b/b7D3j" class="payhip-buy-button tier-cta" style="background:var(--plum)" data-theme="none" data-product="b7D3j">Book My VIP Call →</a>
+        <p class="tier-note">Calendly link sent after purchase.</p>
       </div>
 
     </div><!-- end .pricing-tiers -->
@@ -1370,10 +1557,38 @@
       <span>🔒 SECURE</span>
     </div>
 
-    <div class="upsell-note">
-      <strong>💡 How the upsell works:</strong> Start at any tier. After checkout, Payhip will offer you the next level at a discounted add-on price — so you never have to pay full price for an upgrade. Each tier is a separate Payhip product. All sales are final.
+  </div>
+</section>
+
+<section class="checkout-delivery">
+  <div class="section-eyebrow">AFTER CHECKOUT</div>
+  <h2>Simple delivery. No confusion.</h2>
+  <p>
+    Pick the level you need today. The digital-only tiers unlock immediately after checkout.
+    If you choose a strategy session, your downloads, booking link, and next steps will be
+    sent by email so your call is organized from the start.
+  </p>
+
+  <div class="delivery-grid">
+    <div class="delivery-card">
+      <h3>Instant Guide Access</h3>
+      <p>The Blueprint tier opens immediately after checkout with your guide download.</p>
     </div>
 
+    <div class="delivery-card">
+      <h3>Guide + Operating Sheets</h3>
+      <p>The guide and fillable operating sheets open immediately after checkout.</p>
+    </div>
+
+    <div class="delivery-card">
+      <h3>Strategy Session Tiers</h3>
+      <p>Your downloads, booking link, and prep instructions are sent by email.</p>
+    </div>
+
+    <div class="delivery-card">
+      <h3>Final Sale</h3>
+      <p>All sales are final because this is a digital product and founder advisory offer.</p>
+    </div>
   </div>
 </section>
 
@@ -1407,55 +1622,37 @@
 <!-- ══════════════════════════════════════════
      15. MEET OSAZ
 ══════════════════════════════════════════ -->
-<section class="alt">
-  <div class="container">
-    <div class="about-split">
+<section class="author-section" id="author">
+  <div class="author-copy">
+    <div class="section-eyebrow">MEET THE AUTHOR</div>
+    <h2>Written by someone who's actually done it.</h2>
 
-      <!-- IMAGE: Replace with images/osaz-founder-photo.jpg when ready.
-           Portrait 2:3. Studio or Lagos background. -->
-      <div class="about-photo">
-        <div class="about-photo-placeholder">
-          <span style="font-size:36px;">📸</span>
-          <strong>Add Your Founder Photo Here</strong>
-          <span>Save as <code>images/osaz-founder-photo.jpg</code></span>
-          <span>Portrait orientation, 2:3 ratio</span>
-        </div>
-        <!--
-        <img
-          src="images/osaz-founder-photo.jpg"
-          alt="Osaz — Nigerian-American founder, Chicago to Lagos"
-          loading="lazy"
-        />
-        -->
-      </div>
+    <p>
+      I'm Osaz — a Nigerian-American founder building between the U.S. and Nigeria.
+      I built two funded companies from Lagos, raised through U.S. accelerator ecosystems,
+      manufactured physical products in Nigeria, set up cross-border entities, navigated
+      Nigerian banking, and learned the expensive lessons most founders only discover
+      after they've already made the mistake.
+    </p>
 
-      <div class="about-text">
-        <span class="eyebrow">Meet the Author</span>
-        <h2>Written by someone who's actually done it.</h2>
-        <p>
-          I'm Osaz — Nigerian-American founder from Chicago, U of I class of 2016.
-          I built two funded companies from Lagos, raised through Techstars and Gener8tor,
-          got a Nigerian corporate bank loan, set up cross-border entities, and figured out
-          the power, banking, and VC access questions that every diaspora founder hits
-          and nobody explains clearly.
-        </p>
-        <p>
-          I didn't move to Nigeria for the content. I moved because it made sense for the business.
-          This guide is what I wish someone handed me before I started.
-        </p>
-        <ul class="cred-list">
-          <li><span class="cred-dot"></span> Techstars-backed founder — OSAZ Skin (byosaz.com)</li>
-          <li><span class="cred-dot"></span> Gener8tor-backed founder — OSAZ AI (osaz.ai)</li>
-          <li><span class="cred-dot"></span> Built between Chicago and Lagos</li>
-          <li><span class="cred-dot"></span> Raised capital while operating in Nigeria</li>
-          <li><span class="cred-dot"></span> Built with real numbers, real systems, real receipts</li>
-        </ul>
-        <a href="#buy" class="btn-navy" style="max-width:360px;font-size:15px;padding:16px 24px;">
-          YES! Get the guide for just $37 →
-        </a>
-      </div>
+    <p>
+      I did not move to Nigeria for content. I moved because it made sense for the business.
+      This guide is the operational shortcut I wish someone handed me before I started.
+    </p>
 
-    </div>
+    <ul>
+      <li>Techstars-backed founder — OSAZ Skin</li>
+      <li>Gener8tor-backed founder — OSAZ AI</li>
+      <li>Built from Chicago into Lagos</li>
+      <li>Raised capital while operating in Nigeria</li>
+      <li>Manufactured, hired, banked, and built on the ground</li>
+    </ul>
+
+    <a href="#buy" class="primary-cta">Get the Guide →</a>
+  </div>
+
+  <div class="author-visual">
+    <img src="images/osaz-founder-photo.jpg" alt="Osaz founder strategy visual" />
   </div>
 </section>
 
@@ -1500,7 +1697,7 @@
 
       <details>
         <summary>Is this a PDF or a course?</summary>
-        <p>It's a 70-page PDF guide with three full pillars and three worksheets. Once you purchase, you'll receive an immediate download link to your email via Payhip. Video deep-dive courses for each pillar are coming — grab the guide now at the introductory price before they launch.</p>
+        <p>It's a 80-page PDF guide with three full pillars and three worksheets. Once you purchase, you'll receive an immediate download link to your email via Payhip. Video deep-dive courses for each pillar are coming — grab the guide now at the introductory price before they launch.</p>
       </details>
 
       <details>
@@ -1519,8 +1716,8 @@
       </details>
 
       <details>
-        <summary>What's the worksheet bundle?</summary>
-        <p>Three fillable, interactive PDFs — the Nigeria business decision worksheet, entity structure decision tree, and fundraising readiness checklist. Available separately for $17 via the link at checkout. You'd normally pay $47 for these.</p>
+        <summary>What are the Founder Operating Sheets?</summary>
+        <p>The Founder Operating Sheets are three practical companion tools built to help you apply the guide: The Move Readiness Pack, The Structure & Compliance Pack, and The Fundable Business Pack. The Blueprint explains the strategy. The sheets help you turn it into decisions, numbers, and next steps.</p>
       </details>
 
     </div>
@@ -1537,6 +1734,7 @@
      FOOTER
 ══════════════════════════════════════════ -->
 <footer>
+  <p style="margin-bottom:8px;">For founders moving strategy, capital, and execution from U.S. startup ecosystems into Nigerian and African markets.</p>
   <p style="margin-bottom:8px;">© 2026 Osazomon Limited · <a href="https://osazomon.com">osazomon.com</a> · <a href="https://byosaz.com">byosaz.com</a> · <a href="https://osaz.ai">osaz.ai</a></p>
   <p>Questions? <a href="mailto:hello@osazomon.com">hello@osazomon.com</a> · <a href="#">Privacy Policy</a> · <a href="#">Terms</a></p>
   <p style="margin-top:8px;font-size:11px;">This guide is based on lived experience and is not legal, financial, or tax advice.</p>
