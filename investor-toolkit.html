@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your First Investor Meeting | Build Between</title>
+  <meta name="description" content="Use free AI prompts, a private outreach dashboard, and templates to work toward booking an investor meeting in 90 days.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="build-between.css">
+</head>
+<body>
+  <header class="masthead shell">
+    <a class="wordmark" href="./">Build Between</a>
+    <a class="social" href="https://www.instagram.com/osazomon/">@osazomon</a>
+  </header>
+
+  <main class="shell detail">
+    <section aria-labelledby="page-title">
+      <p class="eyebrow">Free 90-day toolkit</p>
+      <h1 id="page-title">Your first investor meeting</h1>
+      <p class="intro">Aim to book at least one meeting with an investor who fits your business in the next 90 days. Use the prompts, dashboard, and outreach templates to keep moving each week.</p>
+      <nav class="actions" aria-label="Toolkit sections">
+        <a class="button" href="#dashboard">Open the dashboard <span aria-hidden="true">↓</span></a>
+        <a href="#prompts">AI prompts</a>
+        <a href="#templates">Templates</a>
+      </nav>
+    </section>
+
+    <section class="detail-section" aria-labelledby="plan-title">
+      <h2 id="plan-title">The 90-day plan</h2>
+      <div class="detail-grid">
+        <article class="card">
+          <p class="eyebrow">Days 1–30</p>
+          <h3>Get ready</h3>
+          <p>Write down your strongest traction, what the next milestone costs, and what type of investor fits. Build a list and verify it against public sources.</p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Days 31–60</p>
+          <h3>Ask for conversations</h3>
+          <p>Start with warm introductions where you have them. Send a short, tailored note to a manageable batch each week and log the next follow-up.</p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Days 61–90</p>
+          <h3>Follow up and book</h3>
+          <p>Bring a relevant update when you follow up. Offer two times for a short meeting and keep reaching out until you have one on the calendar.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="detail-section" id="dashboard" aria-labelledby="dashboard-title">
+      <h2 id="dashboard-title">Outreach dashboard</h2>
+      <p>Update these totals each week. Your entries are saved in this browser.</p>
+      <form class="dashboard" id="outreach-tracker">
+        <label>Start date <input name="start" type="date" max="9999-10-01"></label>
+        <label>Investors shortlisted <input name="shortlisted" type="number" min="0" step="1" value="0"></label>
+        <label>Introductions requested <input name="intros" type="number" min="0" step="1" value="0"></label>
+        <label>Investor messages sent <input name="sent" type="number" min="0" step="1" value="0"></label>
+        <label>Follow-ups sent <input name="followups" type="number" min="0" step="1" value="0"></label>
+        <label>Meetings booked <input name="meetings" type="number" min="0" step="1" value="0"></label>
+        <label class="wide">Your next action <textarea name="nextAction" rows="2" maxlength="500" placeholder="Example: Ask for two warm intros by Friday"></textarea></label>
+        <button type="submit" class="button">Save my progress</button>
+        <output class="wide" id="tracker-status" aria-live="polite"></output>
+      </form>
+      <noscript><p>Use the downloadable tracker below to save your progress.</p></noscript>
+    </section>
+
+    <section class="detail-section details-list" id="prompts" aria-labelledby="prompts-title">
+      <h2 id="prompts-title">AI prompts</h2>
+      <p>Paste a prompt into your AI tool and replace the brackets. Use figures you can verify and keep confidential documents out of the prompt.</p>
+      <details>
+        <summary>Define the right investor</summary>
+        <p class="prompt">My company is [one-sentence description]. I serve [customer], operate in [markets], and have [verified traction]. I’m at [stage] and need [amount and currency] for [milestone]. Draft a one-page investor fit profile covering stage, sector, geography, typical check size, and reasons to pass. Give me search queries and the public sources I should use to verify each fit. Label anything unverified and don’t invent investor names or contacts.</p>
+      </details>
+      <details>
+        <summary>Check if the numbers tell a clear story</summary>
+        <p class="prompt">Here are my verified cash balance, monthly expenses, revenues, and next milestone costs [paste summary with a currency next to each figure]. Help me explain what I need to raise and what it buys. Show assumptions, separate one-time costs from recurring costs, and flag what you still need. If more than one currency is involved, ask me for the exchange rate, date, and fee assumption. Keep gaps visible.</p>
+      </details>
+      <details>
+        <summary>Draft a tailored meeting request</summary>
+        <p class="prompt">This investor focuses on [verified thesis and source]. My company [what it does] has [verified traction]. Draft an email under 100 words tying one specific reason for fit to our next milestone. Ask for a 20-minute meeting and give two time options in [time zone]. Also draft a short follow-up I can send next week with [a real update]. Use only the evidence I provided.</p>
+      </details>
+    </section>
+
+    <section class="detail-section details-list" id="templates" aria-labelledby="templates-title">
+      <h2 id="templates-title">Templates</h2>
+      <p><a href="investor-outreach-tracker.csv" download>Download the investor outreach tracker (.csv)</a> and open it in your spreadsheet app.</p>
+      <details>
+        <summary>Ask for a warm introduction</summary>
+        <p class="template">Hi [name], would you be comfortable introducing me to [investor]? They focus on [reason for fit]. We help [customer] do [job] and have [verified traction]. We’re working toward [next milestone]. I can send a short forwardable note if helpful.</p>
+      </details>
+      <details>
+        <summary>Ask an investor for a meeting</summary>
+        <p class="template">Subject: [Company] · [specific reason it fits your thesis]
+
+Hi [name], I’m building [company] for [customer]. We’ve [verified traction], and our next milestone is [milestone]. I thought of you because [specific public reason]. Would you have 20 minutes on [option one with time zone] or [option two with time zone]?</p>
+      </details>
+      <details>
+        <summary>Follow up with a real update</summary>
+        <p class="template">Hi [name], a quick update since my last note: [one concrete development]. I’d still value a short conversation about [relevant topic]. Would [time option with time zone] work?</p>
+      </details>
+    </section>
+
+    <section class="guarantee" aria-labelledby="keep-going-title">
+      <h2 id="keep-going-title">Keep going with Build Between</h2>
+      <p>Join the free community on Skool for resources and conversations with other founders. For the video course and group working sessions, explore The Founder System.</p>
+      <div class="actions">
+        <a class="button" href="https://www.skool.com/build-between-5287/about">Join free on Skool <span aria-hidden="true">→</span></a>
+        <a href="founder-system.html">Explore The Founder System</a>
+        <a href="first-order.html">Try the first-order calculator</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <p>Educational resources for founders. © 2026 Osazomon Limited</p>
+    <p><a href="./">Back to Build Between</a></p>
+  </footer>
+
+  <script>
+    const tracker = document.querySelector('#outreach-tracker');
+    const trackerStatus = document.querySelector('#tracker-status');
+    const storageKey = 'build-between-investor-outreach-v1';
+
+    function progressSummary(values) {
+      const meetings = Number(values.meetings || 0);
+      const goal = meetings > 0 ? 'Meeting goal reached.' : 'Goal: book at least one meeting.';
+      if (!values.start) return goal;
+
+      const deadline = new Date(values.start + 'T00:00:00Z');
+      deadline.setUTCDate(deadline.getUTCDate() + 90);
+      const formatted = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric'
+      }).format(deadline);
+      return goal + ' Your 90-day target date is ' + formatted + '.';
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+      if (saved && typeof saved === 'object') {
+        for (const field of tracker.querySelectorAll('input, textarea')) {
+          if (typeof saved[field.name] === 'string') field.value = saved[field.name];
+        }
+        if (tracker.checkValidity()) trackerStatus.textContent = progressSummary(saved);
+      }
+    } catch {
+      trackerStatus.textContent = 'Saved progress couldn’t be loaded in this browser.';
+    }
+
+    tracker.addEventListener('submit', event => {
+      event.preventDefault();
+      const values = Object.fromEntries(new FormData(tracker));
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(values));
+        trackerStatus.textContent = 'Progress saved. ' + progressSummary(values);
+      } catch {
+        trackerStatus.textContent = 'Progress couldn’t be saved in this browser. ' + progressSummary(values);
+      }
+    });
+  </script>
+</body>
+</html>
