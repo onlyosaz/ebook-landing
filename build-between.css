@@ -177,3 +177,9 @@ footer p { margin: 0; }
 @media (max-width: 34rem) {
   .detail-grid.two, .dashboard { grid-template-columns: 1fr; }
 }
+
+.signup { margin-block: 1.75rem; }
+.signup form { max-width: 33rem; }
+.signup .dashboard p { margin: 0; }
+.signup .signup-status:empty { display: none; }
+.signup .button:disabled { opacity: .65; cursor: wait; }
