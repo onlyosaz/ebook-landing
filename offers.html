@@ -220,7 +220,7 @@
       object-fit: cover;
       object-position: top;
     }
-
+  @media (max-width: 600px) { .review-full { overflow-x: auto; } .review-full::before { content: "Swipe to read feedback →"; display: block; text-align: center; font-size: 14px; margin-bottom: 12px; } .review-full img { width: 720px; max-width: none; } }
     /* ══════════════════════════════════
        5. PHTA PROOF (split — image left, copy right)
     ══════════════════════════════════ */
@@ -1051,7 +1051,7 @@
     <div class="review-full">
       <img
         src="images/customer-review-1.png"
-        alt="Founder reviews: Adaeze — 'paid for one consultation, left with more clarity'; Michael — 'building my pitch deck with real confidence now'; Tolu — 'honesty, roadblocks, strategy, how to keep going'"
+                alt="Three messages about Osaz's consultation and guidance"
         loading="lazy"
       />
     </div>
