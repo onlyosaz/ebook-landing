@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your First AI Agent | Build Between</title><meta name="description" content="A free guide to picking, building and testing your first AI agent.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>*,*::before,*::after{box-sizing:border-box}:root{--paper:#f8f3e8;--ink:#162d27;--muted:#455749;--line:#c9c9b8;--green:#17392d;--accent:#eac686}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.05rem/1.55 "DM Sans",sans-serif}a{color:inherit;text-underline-offset:.22em}img{display:block;max-width:100%;height:auto}
+.shell{width:min(100% - 2rem,64rem);margin-inline:auto}.masthead,footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem 1.5rem;padding-block:1.25rem;font-size:.9rem}.masthead{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);color:var(--muted)}
+.wordmark{font-weight:700;font-size:1.05rem;letter-spacing:-.035em;text-decoration:none}h1,h2{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.7rem,6.6vw,5rem);letter-spacing:-.05em;margin:.5rem 0 1rem}h2{font-size:clamp(1.9rem,4vw,2.9rem);letter-spacing:-.04em;margin:0 0 .8rem}h3{margin:0 0 .35rem;font-size:1.12rem}p{margin:.4rem 0 1rem;max-width:60ch}
+.eyebrow{font-size:.85rem;font-weight:700;margin:0;color:var(--muted)}.intro{font-size:clamp(1.1rem,2vw,1.28rem);color:var(--muted);max-width:44ch}
+.hero{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center;padding-block:clamp(2rem,5vw,4rem)}section{padding-block:2.4rem;border-top:1px solid var(--line)}section.hero{border:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.card{border:1px solid var(--line);border-radius:.55rem;background:#fffaf0;padding:clamp(1.1rem,2.5vw,1.6rem)}.card p{margin-bottom:0}.buy p{margin-bottom:1.4rem!important}.card b{color:var(--muted);font-size:.9rem}
+.buy{background:var(--green);color:#fffaf0;border:0;padding:clamp(1.5rem,5vw,3rem)}.buy .price{font:700 clamp(2.6rem,7vw,4rem)/1 Fraunces,Georgia,serif;letter-spacing:-.04em;margin:.2rem 0 1rem}
+.button{display:inline-flex;min-height:3rem;align-items:center;gap:.5em;padding:.6rem 1.1rem;border:0;border-radius:.25rem;background:var(--green);color:#fffaf0;font:700 1rem "DM Sans",sans-serif;text-decoration:none;cursor:pointer}.buy .button{background:var(--accent);color:var(--ink)}.button:disabled{opacity:.65;cursor:wait}.button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+ul{padding-left:1.2rem;margin:.6rem 0 1.2rem}li{margin:.4rem 0}details{border-top:1px solid var(--line);padding:1rem 0}summary{cursor:pointer;font-weight:700}.draft{background:#ffdf8a;color:#3b2c00;padding:.7rem 1rem;font-size:.92rem;text-align:center}
+.cover{border-radius:.7rem;box-shadow:0 14px 34px #162d2738;width:min(100%,20rem);margin-inline:auto}label{display:grid;gap:.35rem;font-weight:700}input{font:inherit;min-height:3rem;padding:.55rem .75rem;border:1px solid #7f8a78;border-radius:.25rem;background:#fffaf0;color:var(--ink);width:100%}form{display:grid;gap:.8rem;max-width:30rem;margin-top:1.2rem}form p{margin:0;font-size:.92rem;color:var(--muted)}.button{justify-self:start}
+.portrait img{border-radius:.55rem;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;width:100%}@media(max-width:46rem){.hero,.grid{grid-template-columns:1fr}.portrait img{aspect-ratio:16/11}}</style>
+</head>
+<body>
+<header class="masthead shell"><a class="wordmark" href="./">Build Between</a><a href="https://www.instagram.com/osazomon/">@osazomon</a></header>
+<main class="shell">
+<section class="hero"><div>
+<p class="eyebrow">Free guide</p><h1>Your First AI Agent</h1>
+<p class="intro">Pick one job you’re tired of explaining. Write it down, build it in ChatGPT or Claude, and test it before you trust it.</p>
+<div id="signup"><form id="agent-form">
+<label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<p id="consent">By signing up, you agree to receive Build Between emails. You can unsubscribe at any time.</p>
+<button class="button" type="submit" aria-describedby="consent">Get the guide</button><p id="status" role="status"></p></form></div>
+<div id="ready" hidden><h2 tabindex="-1" id="ready-title">Here’s your guide.</h2><p>Start with page 5 if you don’t know what to build yet.</p><a class="button" href="your-first-ai-agent.pdf" download>Download the guide (PDF)</a></div>
+<noscript><p>Turn on JavaScript to sign up, or email info@osazomon.com for the guide.</p></noscript>
+</div><img class="cover" src="images/first-agent-cover.png" width="688" height="1032" alt="Cover of the guide Your First AI Agent"></section>
+<section><h2>What’s inside</h2><div class="grid">
+<div class="card"><h3>Four agents to steal</h3><p>Funding scout, follow-up, morning brief and content helper.</p></div>
+<div class="card"><h3>A six-line job description</h3><p>Filled in for you, so you can swap in your own job.</p></div>
+<div class="card"><h3>The interview prompt</h3><p>It asks about your week and helps you choose what to build first.</p></div>
+<div class="card"><h3>The Friday test</h3><p>The exact test from my Reel, plus six signs an agent isn’t ready.</p></div></div></section>
+<script src="first-agent-signup.js"></script></main>
+<footer class="shell"><span>© 2026 Build Between</span><a href="mailto:info@osazomon.com">Contact Osaz</a></footer>
+</body>
+</html>
